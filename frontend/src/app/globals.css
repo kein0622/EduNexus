@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f8fb;
+  --surface: #ffffff;
+  --surface-muted: #f1f3f9;
+  --foreground: #0f172a;
+  --muted-foreground: #64748b;
+  --border: #e2e8f0;
+  --primary: #4f46e5;
+  --primary-foreground: #ffffff;
+  --accent: #0ea5e9;
+
+  /* mastery / status semantics */
+  --mastered: #10b981;
+  --learning: #f59e0b;
+  --struggling: #f43f5e;
+  --locked: #94a3b8;
+
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-mastered: var(--mastered);
+  --color-learning: var(--learning);
+  --color-struggling: var(--struggling);
+  --color-locked: var(--locked);
+  --font-sans: var(--font-noto-kr), var(--font-geist-sans), system-ui, sans-serif;
+  --radius-lg: var(--radius);
+}
+
+/* Dark mode is class-based (.dark on <html>) so it can be toggled manually.
+   The no-flash script resolves light/dark/system before first paint. */
+.dark {
+  --background: #0b1020;
+  --surface: #121829;
+  --surface-muted: #1a2338;
+  --foreground: #e6ebf5;
+  --muted-foreground: #94a3b8;
+  --border: #26304a;
+  --primary: #6366f1;
+  --primary-foreground: #ffffff;
+  --accent: #38bdf8;
+}
+
+* {
+  border-color: var(--border);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* thin scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* React Flow: use our theme tokens so controls/minimap follow light & dark */
+.react-flow__controls {
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
+}
+.react-flow__controls-button {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.react-flow__controls-button:hover {
+  background: var(--surface-muted);
+}
+.react-flow__controls-button svg {
+  fill: var(--foreground);
+}
+.react-flow__minimap {
+  background-color: var(--surface) !important;
+}
+.react-flow__minimap-mask {
+  fill: rgb(128 128 128 / 0.2);
+}

@@ -1,0 +1,18 @@
+# dependencies
+**/node_modules/
+
+# next.js
+**/.next/
+frontend/next-env.d.ts
+frontend/tsconfig.tsbuildinfo
+
+# env (예시 파일은 올림)
+**/.env
+**/.env.*
+!**/.env*.example
+
+# editor / agent 개인 설정
+.claude/
+
+# os
+.DS_Store
